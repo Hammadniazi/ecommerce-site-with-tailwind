@@ -1,0 +1,21 @@
+{
+  "name": "ecommerce-tailwind",
+  "version": "1.0.0",
+  "description": "Responsive e-commerce site built with Tailwind CSS",
+  "main": "index.html",
+  "scripts": {
+    "build-css": "tailwindcss -i ./css/input.css -o ./css/style.css --watch",
+    "dev": "npm run build-css"
+  },
+  "keywords": [
+    "ecommerce",
+    "tailwindcss",
+    "responsive",
+    "website"
+  ],
+  "author": "Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.4.18"
+  }
+}

@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Wireless Headphones - ShopEase</title>
+    <meta
+      name="description"
+      content="Premium Wireless Headphones with high-quality sound and noise cancellation. Free shipping and 30-day return policy."
+    />
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico" />
+  </head>
+  <body class="font-body">
+    <!-- Navigation Header -->
+    <header
+      class="sticky top-0 z-50 bg-white dark:bg-neutral-900 shadow-custom border-b border-neutral-200 dark:border-neutral-700"
+    >
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a href="../index.html" class="flex items-center space-x-2">
+              <div
+                class="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-bag text-white text-sm"></i>
+              </div>
+              <span
+                class="font-heading font-bold text-xl text-neutral-900 dark:text-white"
+                >ShopEase</span
+              >
+            </a>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+              <a href="../index.html" class="nav-link">Home</a>
+              <a href="./products.html" class="nav-link">Products</a>
+              <a href="./categories.html" class="nav-link">Categories</a>
+              <a href="#" class="nav-link">About</a>
+              <a href="#" class="nav-link">Contact</a>
+            </div>
+          </div>
+
+          <!-- Right side icons -->
+          <div class="flex items-center space-x-4">
+            <!-- Search Icon -->
+            <button
+              class="p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-search text-lg"></i>
+            </button>
+
+            <!-- Theme Switcher -->
+            <button
+              id="theme-toggle"
+              class="p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-moon dark:hidden text-lg"></i>
+              <i class="fas fa-sun hidden dark:block text-lg"></i>
+            </button>
+
+            <!-- Cart Icon with Badge -->
+            <a
+              href="./cart.html"
+              class="relative p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-shopping-cart text-lg"></i>
+              <span
+                id="cart-count"
+                class="absolute -top-1 -right-1 bg-accent-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium"
+                >3</span
+              >
+            </a>
+
+            <!-- Mobile menu button -->
+            <button
+              id="mobile-menu-button"
+              class="md:hidden p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-bars text-lg" id="menu-icon"></i>
+              <i class="fas fa-times text-lg hidden" id="close-icon"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Navigation Overlay -->
+      <div
+        id="mobile-menu"
+        class="fixed inset-0 z-50 bg-white dark:bg-neutral-900 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden"
+      >
+        <div class="flex flex-col h-full">
+          <!-- Mobile menu header -->
+          <div
+            class="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-700"
+          >
+            <div class="flex items-center space-x-2">
+              <div
+                class="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-bag text-white text-sm"></i>
+              </div>
+              <span
+                class="font-heading font-bold text-xl text-neutral-900 dark:text-white"
+                >ShopEase</span
+              >
+            </div>
+            <button
+              id="mobile-menu-close"
+              class="p-2 text-neutral-700 dark:text-neutral-300"
+            >
+              <i class="fas fa-times text-lg"></i>
+            </button>
+          </div>
+
+          <!-- Mobile menu links -->
+          <div class="flex-1 px-4 py-6 space-y-6">
+            <a
+              href="../index.html"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >Home</a
+            >
+            <a
+              href="./products.html"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >Products</a
+            >
+            <a
+              href="./categories.html"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >Categories</a
+            >
+            <a
+              href="#"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >About</a
+            >
+            <a
+              href="#"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Mobile menu footer -->
+          <div class="p-4 border-t border-neutral-200 dark:border-neutral-700">
+            <div class="flex items-center justify-between">
+              <span class="text-neutral-700 dark:text-neutral-300">Theme</span>
+              <button
+                id="mobile-theme-toggle"
+                class="p-2 text-neutral-700 dark:text-neutral-300"
+              >
+                <i class="fas fa-moon dark:hidden"></i>
+                <i class="fas fa-sun hidden dark:block"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Breadcrumb -->
+      <section class="py-4 bg-neutral-50 dark:bg-neutral-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <nav class="flex" aria-label="Breadcrumb">
+            <ol class="flex items-center space-x-2 text-sm">
+              <li>
+                <a
+                  href="../index.html"
+                  class="text-primary-500 hover:text-primary-600"
+                  >Home</a
+                >
+              </li>
+              <li><i class="fas fa-chevron-right text-neutral-400"></i></li>
+              <li>
+                <a
+                  href="./products.html"
+                  class="text-primary-500 hover:text-primary-600"
+                  >Products</a
+                >
+              </li>
+              <li><i class="fas fa-chevron-right text-neutral-400"></i></li>
+              <li>
+                <a href="#" class="text-primary-500 hover:text-primary-600"
+                  >Electronics</a
+                >
+              </li>
+              <li><i class="fas fa-chevron-right text-neutral-400"></i></li>
+              <li class="text-neutral-600 dark:text-neutral-300">
+                Premium Wireless Headphones
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Product Details -->
+      <section class="py-12 bg-white dark:bg-neutral-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Product Images -->
+            <div class="space-y-4">
+              <!-- Main Image -->
+              <div
+                class="relative overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-800"
+              >
+                <img
+                  id="main-product-image"
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=600&fit=crop"
+                  alt="Premium Wireless Headphones"
+                  class="w-full h-96 lg:h-128 object-cover"
+                />
+
+                <!-- Sale Badge -->
+                <div
+                  class="absolute top-4 left-4 bg-accent-500 text-white px-3 py-1 rounded-full text-sm font-medium"
+                >
+                  25% OFF
+                </div>
+
+                <!-- Zoom Icon -->
+                <button
+                  class="absolute top-4 right-4 p-2 bg-white dark:bg-neutral-800 rounded-full shadow-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors duration-200"
+                >
+                  <i
+                    class="fas fa-search-plus text-neutral-600 dark:text-neutral-300"
+                  ></i>
+                </button>
+              </div>
+
+              <!-- Thumbnail Images -->
+              <div class="flex space-x-2 overflow-x-auto pb-2">
+                <button
+                  class="thumbnail-btn flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 border-primary-500"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&h=80&fit=crop"
+                    alt="View 1"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+                <button
+                  class="thumbnail-btn flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 border-neutral-200 dark:border-neutral-600"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=80&h=80&fit=crop"
+                    alt="View 2"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+                <button
+                  class="thumbnail-btn flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 border-neutral-200 dark:border-neutral-600"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=80&h=80&fit=crop"
+                    alt="View 3"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+                <button
+                  class="thumbnail-btn flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 border-neutral-200 dark:border-neutral-600"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=80&h=80&fit=crop"
+                    alt="View 4"
+                    class="w-full h-full object-cover"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="space-y-6">
+              <!-- Product Title and Rating -->
+              <div>
+                <h1
+                  class="font-heading text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-2"
+                >
+                  Premium Wireless Headphones
+                </h1>
+                <div class="flex items-center space-x-4 mb-4">
+                  <div class="flex items-center">
+                    <div class="flex text-yellow-400 text-lg">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-sm text-neutral-500 ml-2"
+                      >(124 reviews)</span
+                    >
+                  </div>
+                  <span class="text-green-500 text-sm font-medium"
+                    >In Stock</span
+                  >
+                </div>
+                <p class="text-neutral-600 dark:text-neutral-300 text-lg">
+                  Experience premium sound quality with advanced noise
+                  cancellation technology. Perfect for music lovers and
+                  professionals who demand the best audio experience.
+                </p>
+              </div>
+
+              <!-- Pricing -->
+              <div
+                class="border-t border-neutral-200 dark:border-neutral-700 pt-6"
+              >
+                <div class="flex items-center space-x-4 mb-4">
+                  <span
+                    class="text-3xl font-bold text-neutral-900 dark:text-white"
+                    >$89.99</span
+                  >
+                  <span class="text-xl text-neutral-500 line-through"
+                    >$119.99</span
+                  >
+                  <span
+                    class="bg-accent-500 text-white px-2 py-1 rounded text-sm font-medium"
+                    >Save 25%</span
+                  >
+                </div>
+                <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                  Free shipping on orders over $50. 30-day return policy.
+                </p>
+              </div>
+
+              <!-- Color Selection -->
+              <div
+                class="border-t border-neutral-200 dark:border-neutral-700 pt-6"
+              >
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-3"
+                >
+                  Color
+                </h3>
+                <div class="flex space-x-3">
+                  <button
+                    class="color-option w-10 h-10 rounded-full bg-black border-2 border-primary-500 relative"
+                  >
+                    <i
+                      class="fas fa-check text-white text-sm absolute inset-0 flex items-center justify-center"
+                    ></i>
+                  </button>
+                  <button
+                    class="color-option w-10 h-10 rounded-full bg-white border-2 border-neutral-300 dark:border-neutral-600"
+                  ></button>
+                  <button
+                    class="color-option w-10 h-10 rounded-full bg-blue-500 border-2 border-neutral-300 dark:border-neutral-600"
+                  ></button>
+                  <button
+                    class="color-option w-10 h-10 rounded-full bg-red-500 border-2 border-neutral-300 dark:border-neutral-600"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- Size Selection -->
+              <div
+                class="border-t border-neutral-200 dark:border-neutral-700 pt-6"
+              >
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-3"
+                >
+                  Size
+                </h3>
+                <div class="flex space-x-3">
+                  <button
+                    class="size-option px-4 py-2 border border-neutral-300 dark:border-neutral-600 rounded-lg text-neutral-700 dark:text-neutral-300 hover:border-primary-500 hover:text-primary-500 transition-colors duration-200"
+                  >
+                    Small
+                  </button>
+                  <button
+                    class="size-option px-4 py-2 border-2 border-primary-500 bg-primary-500 text-white rounded-lg"
+                  >
+                    Medium
+                  </button>
+                  <button
+                    class="size-option px-4 py-2 border border-neutral-300 dark:border-neutral-600 rounded-lg text-neutral-700 dark:text-neutral-300 hover:border-primary-500 hover:text-primary-500 transition-colors duration-200"
+                  >
+                    Large
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quantity and Actions -->
+              <div
+                class="border-t border-neutral-200 dark:border-neutral-700 pt-6"
+              >
+                <div class="flex flex-col sm:flex-row gap-4">
+                  <!-- Quantity Selector -->
+                  <div class="flex items-center">
+                    <label
+                      class="text-sm font-medium text-neutral-700 dark:text-neutral-300 mr-3"
+                      >Quantity:</label
+                    >
+                    <div
+                      class="flex items-center border border-neutral-300 dark:border-neutral-600 rounded-lg"
+                    >
+                      <button
+                        id="decrease-qty"
+                        class="p-2 text-neutral-600 dark:text-neutral-300 hover:text-primary-500 transition-colors duration-200"
+                      >
+                        <i class="fas fa-minus text-sm"></i>
+                      </button>
+                      <input
+                        id="quantity"
+                        type="number"
+                        value="1"
+                        min="1"
+                        max="10"
+                        class="w-16 text-center border-0 focus:outline-none bg-transparent text-neutral-900 dark:text-white"
+                      />
+                      <button
+                        id="increase-qty"
+                        class="p-2 text-neutral-600 dark:text-neutral-300 hover:text-primary-500 transition-colors duration-200"
+                      >
+                        <i class="fas fa-plus text-sm"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div class="flex flex-1 gap-3">
+                    <button
+                      id="add-to-cart-btn"
+                      class="flex-1 btn-primary py-3 text-lg"
+                    >
+                      <i class="fas fa-shopping-cart mr-2"></i>
+                      Add to Cart
+                    </button>
+                    <button
+                      class="p-3 border-2 border-primary-500 text-primary-500 rounded-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Features -->
+              <div
+                class="border-t border-neutral-200 dark:border-neutral-700 pt-6"
+              >
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-4"
+                >
+                  Features
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex items-center space-x-3">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <span class="text-neutral-700 dark:text-neutral-300"
+                      >Noise Cancellation</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <span class="text-neutral-700 dark:text-neutral-300"
+                      >30-Hour Battery</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <span class="text-neutral-700 dark:text-neutral-300"
+                      >Wireless Charging</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <span class="text-neutral-700 dark:text-neutral-300"
+                      >Premium Materials</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shipping Info -->
+              <div
+                class="border-t border-neutral-200 dark:border-neutral-700 pt-6"
+              >
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                  <div class="flex flex-col items-center">
+                    <i
+                      class="fas fa-shipping-fast text-primary-500 text-2xl mb-2"
+                    ></i>
+                    <h4 class="font-medium text-neutral-900 dark:text-white">
+                      Free Shipping
+                    </h4>
+                    <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                      On orders over $50
+                    </p>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <i class="fas fa-undo text-primary-500 text-2xl mb-2"></i>
+                    <h4 class="font-medium text-neutral-900 dark:text-white">
+                      Easy Returns
+                    </h4>
+                    <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                      30-day policy
+                    </p>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <i
+                      class="fas fa-shield-alt text-primary-500 text-2xl mb-2"
+                    ></i>
+                    <h4 class="font-medium text-neutral-900 dark:text-white">
+                      2 Year Warranty
+                    </h4>
+                    <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                      Full coverage
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Tabs -->
+      <section class="py-12 bg-neutral-50 dark:bg-neutral-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Tab Navigation -->
+          <div
+            class="flex border-b border-neutral-200 dark:border-neutral-700 mb-8"
+          >
+            <button
+              class="tab-btn active px-6 py-3 font-medium text-primary-500 border-b-2 border-primary-500"
+              data-tab="description"
+            >
+              Description
+            </button>
+            <button
+              class="tab-btn px-6 py-3 font-medium text-neutral-600 dark:text-neutral-300 hover:text-primary-500 transition-colors duration-200"
+              data-tab="specifications"
+            >
+              Specifications
+            </button>
+            <button
+              class="tab-btn px-6 py-3 font-medium text-neutral-600 dark:text-neutral-300 hover:text-primary-500 transition-colors duration-200"
+              data-tab="reviews"
+            >
+              Reviews (124)
+            </button>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="tab-content">
+            <!-- Description Tab -->
+            <div id="description" class="tab-panel active">
+              <div class="max-w-4xl">
+                <h3
+                  class="font-heading text-2xl font-bold text-neutral-900 dark:text-white mb-4"
+                >
+                  Product Description
+                </h3>
+                <div class="prose prose-neutral dark:prose-invert max-w-none">
+                  <p class="text-neutral-700 dark:text-neutral-300 mb-4">
+                    Immerse yourself in superior sound quality with our Premium
+                    Wireless Headphones. Engineered with advanced noise
+                    cancellation technology, these headphones deliver
+                    crystal-clear audio while blocking out distractions from
+                    your environment.
+                  </p>
+                  <p class="text-neutral-700 dark:text-neutral-300 mb-4">
+                    The comfortable over-ear design features premium materials
+                    including memory foam cushions and an adjustable headband
+                    for all-day comfort. With up to 30 hours of battery life and
+                    wireless charging capabilities, you'll never miss a beat.
+                  </p>
+                  <h4
+                    class="font-heading text-lg font-semibold text-neutral-900 dark:text-white mb-2"
+                  >
+                    Key Benefits:
+                  </h4>
+                  <ul
+                    class="list-disc list-inside text-neutral-700 dark:text-neutral-300 space-y-2"
+                  >
+                    <li>Active noise cancellation for immersive listening</li>
+                    <li>
+                      High-resolution audio drivers for exceptional sound
+                      quality
+                    </li>
+                    <li>Comfortable design for extended use</li>
+                    <li>Long-lasting battery with quick charge feature</li>
+                    <li>Compatible with all Bluetooth-enabled devices</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specifications Tab -->
+            <div id="specifications" class="tab-panel hidden">
+              <div class="max-w-4xl">
+                <h3
+                  class="font-heading text-2xl font-bold text-neutral-900 dark:text-white mb-6"
+                >
+                  Technical Specifications
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div>
+                    <h4
+                      class="font-semibold text-lg text-neutral-900 dark:text-white mb-3"
+                    >
+                      Audio
+                    </h4>
+                    <dl class="space-y-2">
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Driver Size:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">40mm</dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Frequency Response:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">
+                          20Hz - 20kHz
+                        </dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Impedance:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">
+                          32 Ohms
+                        </dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Sensitivity:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">110dB</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-semibold text-lg text-neutral-900 dark:text-white mb-3"
+                    >
+                      Connectivity
+                    </h4>
+                    <dl class="space-y-2">
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Bluetooth Version:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">5.0</dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Range:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">
+                          10 meters
+                        </dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Codec Support:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">
+                          SBC, AAC, aptX
+                        </dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-neutral-600 dark:text-neutral-300">
+                          Wired Connection:
+                        </dt>
+                        <dd class="text-neutral-900 dark:text-white">
+                          3.5mm jack
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reviews Tab -->
+            <div id="reviews" class="tab-panel hidden">
+              <div class="max-w-4xl">
+                <h3
+                  class="font-heading text-2xl font-bold text-neutral-900 dark:text-white mb-6"
+                >
+                  Customer Reviews
+                </h3>
+
+                <!-- Review Summary -->
+                <div class="bg-white dark:bg-neutral-900 rounded-xl p-6 mb-8">
+                  <div class="flex items-center justify-between mb-4">
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <span
+                          class="text-3xl font-bold text-neutral-900 dark:text-white mr-2"
+                          >4.8</span
+                        >
+                        <div class="flex text-yellow-400 text-lg">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                      <p class="text-neutral-600 dark:text-neutral-300">
+                        Based on 124 reviews
+                      </p>
+                    </div>
+                    <button class="btn-primary">Write a Review</button>
+                  </div>
+                </div>
+
+                <!-- Individual Reviews -->
+                <div class="space-y-6">
+                  <!-- Review 1 -->
+                  <div class="bg-white dark:bg-neutral-900 rounded-xl p-6">
+                    <div class="flex items-start justify-between mb-3">
+                      <div>
+                        <h4
+                          class="font-semibold text-neutral-900 dark:text-white"
+                        >
+                          Sarah Johnson
+                        </h4>
+                        <div class="flex text-yellow-400 text-sm">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                      <span class="text-sm text-neutral-500">2 days ago</span>
+                    </div>
+                    <p class="text-neutral-700 dark:text-neutral-300">
+                      "Absolutely amazing sound quality! The noise cancellation
+                      works perfectly and the battery lasts exactly as
+                      advertised. Very comfortable for long listening sessions."
+                    </p>
+                  </div>
+
+                  <!-- Review 2 -->
+                  <div class="bg-white dark:bg-neutral-900 rounded-xl p-6">
+                    <div class="flex items-start justify-between mb-3">
+                      <div>
+                        <h4
+                          class="font-semibold text-neutral-900 dark:text-white"
+                        >
+                          Mike Chen
+                        </h4>
+                        <div class="flex text-yellow-400 text-sm">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="far fa-star"></i>
+                        </div>
+                      </div>
+                      <span class="text-sm text-neutral-500">1 week ago</span>
+                    </div>
+                    <p class="text-neutral-700 dark:text-neutral-300">
+                      "Great headphones overall. The build quality is excellent
+                      and they pair easily with all my devices. Only minor
+                      complaint is they can get a bit warm during extended use."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      <section class="py-16 bg-white dark:bg-neutral-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2
+            class="font-heading text-3xl font-bold text-neutral-900 dark:text-white mb-8 text-center"
+          >
+            Related Products
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Related Product 1 -->
+            <div class="product-card group">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=400&h=400&fit=crop"
+                  alt="Wireless Speaker"
+                  class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Bluetooth Speaker
+                </h3>
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="font-bold text-lg text-neutral-900 dark:text-white"
+                    >$149.99</span
+                  >
+                  <div class="flex text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <!-- Related Product 2 -->
+            <div class="product-card group">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=400&fit=crop"
+                  alt="Wireless Earbuds"
+                  class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Wireless Earbuds
+                </h3>
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="font-bold text-lg text-neutral-900 dark:text-white"
+                    >$79.99</span
+                  >
+                  <div class="flex text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <!-- Related Product 3 -->
+            <div class="product-card group">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=400&fit=crop"
+                  alt="Gaming Headset"
+                  class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Gaming Headset
+                </h3>
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="font-bold text-lg text-neutral-900 dark:text-white"
+                    >$199.99</span
+                  >
+                  <div class="flex text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <!-- Related Product 4 -->
+            <div class="product-card group">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop"
+                  alt="Audio Cable"
+                  class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Premium Audio Cable
+                </h3>
+                <div class="flex items-center justify-between mb-3">
+                  <span
+                    class="font-bold text-lg text-neutral-900 dark:text-white"
+                    >$29.99</span
+                  >
+                  <div class="flex text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 dark:bg-neutral-950 text-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <div class="flex items-center space-x-2 mb-4">
+              <div
+                class="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-bag text-white text-sm"></i>
+              </div>
+              <span class="font-heading font-bold text-xl">ShopEase</span>
+            </div>
+            <p class="text-neutral-400 mb-4">
+              Your one-stop destination for quality products and exceptional
+              shopping experience.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="font-heading font-semibold text-lg mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Shipping Info</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Returns</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div>
+            <h3 class="font-heading font-semibold text-lg mb-4">Categories</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Electronics</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Fashion</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Home & Garden</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Sports</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Books</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="font-heading font-semibold text-lg mb-4">
+              Contact Info
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-map-marker-alt text-primary-400"></i>
+                <span class="text-neutral-400"
+                  >123 Commerce St, City, State 12345</span
+                >
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-phone text-primary-400"></i>
+                <span class="text-neutral-400">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-envelope text-primary-400"></i>
+                <span class="text-neutral-400">info@shopease.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+          class="border-t border-neutral-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-neutral-400 text-sm">
+            © 2024 ShopEase. All rights reserved.
+          </p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a
+              href="#"
+              class="text-neutral-400 hover:text-white transition-colors duration-200 text-sm"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-neutral-400 hover:text-white transition-colors duration-200 text-sm"
+              >Terms of Service</a
+            >
+            <a
+              href="#"
+              class="text-neutral-400 hover:text-white transition-colors duration-200 text-sm"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script src="../js/product-detail.js"></script>
+  </body>
+</html>

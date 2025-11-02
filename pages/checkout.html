@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - ShopEase</title>
+    <meta
+      name="description"
+      content="Complete your purchase securely at ShopEase. Fast checkout with multiple payment options."
+    />
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico" />
+  </head>
+  <body class="font-body bg-neutral-50 dark:bg-neutral-900">
+    <!-- Navigation Header -->
+    <header
+      class="sticky top-0 z-50 bg-white dark:bg-neutral-900 shadow-custom border-b border-neutral-200 dark:border-neutral-700"
+    >
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a href="../index.html" class="flex items-center space-x-2">
+              <div
+                class="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-bag text-white text-sm"></i>
+              </div>
+              <span
+                class="font-heading font-bold text-xl text-neutral-900 dark:text-white"
+                >ShopEase</span
+              >
+            </a>
+          </div>
+
+          <!-- Checkout Progress -->
+          <div class="hidden md:flex items-center space-x-4">
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm"
+              >
+                <i class="fas fa-check"></i>
+              </div>
+              <span class="ml-2 text-sm text-neutral-600 dark:text-neutral-300"
+                >Cart</span
+              >
+            </div>
+            <div class="w-8 h-0.5 bg-primary-500"></div>
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-semibold"
+              >
+                2
+              </div>
+              <span class="ml-2 text-sm font-medium text-primary-500"
+                >Checkout</span
+              >
+            </div>
+            <div class="w-8 h-0.5 bg-neutral-200 dark:bg-neutral-700"></div>
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-neutral-200 dark:bg-neutral-700 text-neutral-500 rounded-full flex items-center justify-center text-sm font-semibold"
+              >
+                3
+              </div>
+              <span class="ml-2 text-sm text-neutral-500">Complete</span>
+            </div>
+          </div>
+
+          <!-- Right side icons -->
+          <div class="flex items-center space-x-4">
+            <!-- Theme Switcher -->
+            <button
+              id="theme-toggle"
+              class="p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-moon dark:hidden text-lg"></i>
+              <i class="fas fa-sun hidden dark:block text-lg"></i>
+            </button>
+
+            <!-- Cart Icon with Badge -->
+            <a
+              href="./cart.html"
+              class="relative p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-shopping-cart text-lg"></i>
+              <span
+                id="cart-count"
+                class="absolute -top-1 -right-1 bg-accent-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium"
+                >3</span
+              >
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-8 lg:py-12">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <div class="text-center mb-8">
+          <h1
+            class="font-heading text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4"
+          >
+            Secure Checkout
+          </h1>
+          <p class="text-neutral-600 dark:text-neutral-300">
+            Complete your order with our secure payment system
+          </p>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- Left Column - Forms -->
+          <div class="space-y-8">
+            <!-- Contact Information -->
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-6">
+                <h2
+                  class="font-heading text-xl font-bold text-neutral-900 dark:text-white"
+                >
+                  Contact Information
+                </h2>
+                <span class="text-sm text-neutral-500">Step 1 of 3</span>
+              </div>
+
+              <form id="contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      for="first-name"
+                      class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                    >
+                      First Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="first-name"
+                      name="firstName"
+                      required
+                      class="form-input"
+                      placeholder="John"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="last-name"
+                      class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                    >
+                      Last Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="last-name"
+                      name="lastName"
+                      required
+                      class="form-input"
+                      placeholder="Doe"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="email"
+                    class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                  >
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    class="form-input"
+                    placeholder="john.doe@example.com"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="phone"
+                    class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="form-input"
+                    placeholder="+1 (555) 123-4567"
+                  />
+                </div>
+
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="newsletter"
+                    name="newsletter"
+                    class="w-4 h-4 text-primary-600 bg-white border-neutral-300 rounded focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-neutral-800 focus:ring-2 dark:bg-neutral-700 dark:border-neutral-600"
+                  />
+                  <label
+                    for="newsletter"
+                    class="ml-2 text-sm text-neutral-700 dark:text-neutral-300"
+                  >
+                    Subscribe to our newsletter for exclusive offers
+                  </label>
+                </div>
+              </form>
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-6">
+                <h2
+                  class="font-heading text-xl font-bold text-neutral-900 dark:text-white"
+                >
+                  Shipping Address
+                </h2>
+                <span class="text-sm text-neutral-500">Step 2 of 3</span>
+              </div>
+
+              <form id="shipping-form" class="space-y-4">
+                <div>
+                  <label
+                    for="address"
+                    class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                  >
+                    Street Address *
+                  </label>
+                  <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    required
+                    class="form-input"
+                    placeholder="123 Main Street"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="apartment"
+                    class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                  >
+                    Apartment, Suite, etc.
+                  </label>
+                  <input
+                    type="text"
+                    id="apartment"
+                    name="apartment"
+                    class="form-input"
+                    placeholder="Apt 4B"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label
+                      for="city"
+                      class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                    >
+                      City *
+                    </label>
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      required
+                      class="form-input"
+                      placeholder="New York"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="state"
+                      class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                    >
+                      State *
+                    </label>
+                    <select id="state" name="state" required class="form-input">
+                      <option value="">Select State</option>
+                      <option value="AL">Alabama</option>
+                      <option value="AK">Alaska</option>
+                      <option value="AZ">Arizona</option>
+                      <option value="CA">California</option>
+                      <option value="FL">Florida</option>
+                      <option value="NY">New York</option>
+                      <option value="TX">Texas</option>
+                      <!-- Add more states as needed -->
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="zip"
+                      class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                    >
+                      ZIP Code *
+                    </label>
+                    <input
+                      type="text"
+                      id="zip"
+                      name="zip"
+                      required
+                      class="form-input"
+                      placeholder="10001"
+                    />
+                  </div>
+                </div>
+
+                <div class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="save-address"
+                    name="saveAddress"
+                    class="w-4 h-4 text-primary-600 bg-white border-neutral-300 rounded focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-neutral-800 focus:ring-2 dark:bg-neutral-700 dark:border-neutral-600"
+                  />
+                  <label
+                    for="save-address"
+                    class="ml-2 text-sm text-neutral-700 dark:text-neutral-300"
+                  >
+                    Save this address for future orders
+                  </label>
+                </div>
+              </form>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-6">
+                <h2
+                  class="font-heading text-xl font-bold text-neutral-900 dark:text-white"
+                >
+                  Payment Information
+                </h2>
+                <span class="text-sm text-neutral-500">Step 3 of 3</span>
+              </div>
+
+              <!-- Payment Method Selection -->
+              <div class="mb-6">
+                <div class="grid grid-cols-2 gap-4">
+                  <button
+                    type="button"
+                    class="payment-method active p-4 border-2 border-primary-500 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center transition-all duration-200"
+                    data-method="card"
+                  >
+                    <i
+                      class="fas fa-credit-card text-2xl text-primary-500 mb-2"
+                    ></i>
+                    <div
+                      class="text-sm font-medium text-neutral-900 dark:text-white"
+                    >
+                      Credit Card
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    class="payment-method p-4 border-2 border-neutral-200 dark:border-neutral-700 rounded-lg text-center hover:border-primary-500 transition-all duration-200"
+                    data-method="paypal"
+                  >
+                    <i class="fab fa-paypal text-2xl text-blue-600 mb-2"></i>
+                    <div
+                      class="text-sm font-medium text-neutral-900 dark:text-white"
+                    >
+                      PayPal
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Credit Card Form -->
+              <form id="payment-form" class="payment-form-card space-y-4">
+                <div>
+                  <label
+                    for="card-number"
+                    class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                  >
+                    Card Number *
+                  </label>
+                  <div class="relative">
+                    <input
+                      type="text"
+                      id="card-number"
+                      name="cardNumber"
+                      required
+                      class="form-input pr-12"
+                      placeholder="1234 5678 9012 3456"
+                      maxlength="19"
+                    />
+                    <div
+                      class="absolute inset-y-0 right-0 flex items-center pr-3"
+                    >
+                      <i class="fas fa-credit-card text-neutral-400"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      for="expiry"
+                      class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                    >
+                      Expiry Date *
+                    </label>
+                    <input
+                      type="text"
+                      id="expiry"
+                      name="expiry"
+                      required
+                      class="form-input"
+                      placeholder="MM/YY"
+                      maxlength="5"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="cvv"
+                      class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                    >
+                      CVV *
+                    </label>
+                    <input
+                      type="text"
+                      id="cvv"
+                      name="cvv"
+                      required
+                      class="form-input"
+                      placeholder="123"
+                      maxlength="4"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="cardholder-name"
+                    class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2"
+                  >
+                    Cardholder Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="cardholder-name"
+                    name="cardholderName"
+                    required
+                    class="form-input"
+                    placeholder="John Doe"
+                  />
+                </div>
+              </form>
+
+              <!-- PayPal Form (Hidden by default) -->
+              <div class="payment-form-paypal hidden">
+                <div class="text-center py-8">
+                  <i class="fab fa-paypal text-6xl text-blue-600 mb-4"></i>
+                  <p class="text-neutral-600 dark:text-neutral-300 mb-4">
+                    You will be redirected to PayPal to complete your payment
+                    securely.
+                  </p>
+                  <button type="button" class="btn-primary">
+                    Continue with PayPal
+                  </button>
+                </div>
+              </div>
+
+              <!-- Security Info -->
+              <div
+                class="mt-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <i class="fas fa-shield-alt text-green-600 mr-3"></i>
+                  <div>
+                    <h4
+                      class="text-sm font-medium text-green-800 dark:text-green-300"
+                    >
+                      Secure Payment
+                    </h4>
+                    <p class="text-sm text-green-700 dark:text-green-400">
+                      Your payment information is encrypted and secure.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column - Order Summary -->
+          <div class="lg:sticky lg:top-20 lg:self-start">
+            <div class="card p-6">
+              <h2
+                class="font-heading text-xl font-bold text-neutral-900 dark:text-white mb-6"
+              >
+                Order Summary
+              </h2>
+
+              <!-- Order Items -->
+              <div class="space-y-4 mb-6">
+                <!-- Item 1 -->
+                <div class="flex items-center space-x-4">
+                  <div class="w-16 h-16 flex-shrink-0">
+                    <img
+                      src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop"
+                      alt="Premium Wireless Headphones"
+                      class="w-full h-full object-cover rounded-lg"
+                    />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3
+                      class="text-sm font-medium text-neutral-900 dark:text-white truncate"
+                    >
+                      Premium Wireless Headphones
+                    </h3>
+                    <p class="text-sm text-neutral-500">Qty: 1</p>
+                  </div>
+                  <div
+                    class="text-sm font-medium text-neutral-900 dark:text-white"
+                  >
+                    $89.99
+                  </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="flex items-center space-x-4">
+                  <div class="w-16 h-16 flex-shrink-0">
+                    <img
+                      src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop"
+                      alt="Professional Running Shoes"
+                      class="w-full h-full object-cover rounded-lg"
+                    />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3
+                      class="text-sm font-medium text-neutral-900 dark:text-white truncate"
+                    >
+                      Professional Running Shoes
+                    </h3>
+                    <p class="text-sm text-neutral-500">Qty: 1</p>
+                  </div>
+                  <div
+                    class="text-sm font-medium text-neutral-900 dark:text-white"
+                  >
+                    $129.99
+                  </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="flex items-center space-x-4">
+                  <div class="w-16 h-16 flex-shrink-0">
+                    <img
+                      src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=100&h=100&fit=crop"
+                      alt="Smart Fitness Watch"
+                      class="w-full h-full object-cover rounded-lg"
+                    />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h3
+                      class="text-sm font-medium text-neutral-900 dark:text-white truncate"
+                    >
+                      Smart Fitness Watch
+                    </h3>
+                    <p class="text-sm text-neutral-500">Qty: 1</p>
+                  </div>
+                  <div
+                    class="text-sm font-medium text-neutral-900 dark:text-white"
+                  >
+                    $199.99
+                  </div>
+                </div>
+              </div>
+
+              <!-- Order Totals -->
+              <div
+                class="border-t border-neutral-200 dark:border-neutral-700 pt-6 space-y-3"
+              >
+                <div class="flex justify-between">
+                  <span class="text-neutral-600 dark:text-neutral-300"
+                    >Subtotal:</span
+                  >
+                  <span class="font-medium text-neutral-900 dark:text-white"
+                    >$419.97</span
+                  >
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-600 dark:text-neutral-300"
+                    >Shipping:</span
+                  >
+                  <span class="font-medium text-green-600 dark:text-green-400"
+                    >Free</span
+                  >
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-600 dark:text-neutral-300"
+                    >Tax:</span
+                  >
+                  <span class="font-medium text-neutral-900 dark:text-white"
+                    >$33.60</span
+                  >
+                </div>
+                <div
+                  class="border-t border-neutral-200 dark:border-neutral-700 pt-3"
+                >
+                  <div class="flex justify-between">
+                    <span
+                      class="font-bold text-lg text-neutral-900 dark:text-white"
+                      >Total:</span
+                    >
+                    <span
+                      class="font-bold text-lg text-neutral-900 dark:text-white"
+                      >$453.57</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Place Order Button -->
+              <button
+                id="place-order-btn"
+                class="w-full mt-6 btn-primary py-4 text-lg"
+              >
+                <i class="fas fa-lock mr-2"></i>
+                Place Order
+              </button>
+
+              <!-- Terms and Conditions -->
+              <p class="text-xs text-neutral-500 mt-4 text-center">
+                By placing this order, you agree to our
+                <a href="#" class="text-primary-500 hover:text-primary-600"
+                  >Terms of Service</a
+                >
+                and
+                <a href="#" class="text-primary-500 hover:text-primary-600"
+                  >Privacy Policy</a
+                >.
+              </p>
+
+              <!-- Return to Cart -->
+              <div class="mt-6 text-center">
+                <a
+                  href="./cart.html"
+                  class="inline-flex items-center text-neutral-500 hover:text-primary-500 transition-colors duration-200"
+                >
+                  <i class="fas fa-arrow-left mr-2"></i>
+                  Return to Cart
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div
+      id="success-modal"
+      class="fixed inset-0 z-50 flex items-center justify-center hidden"
+    >
+      <div
+        class="fixed inset-0 bg-black bg-opacity-50 transition-opacity"
+      ></div>
+      <div
+        class="relative bg-white dark:bg-neutral-800 rounded-xl shadow-xl max-w-md mx-4 p-6"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <i class="fas fa-check text-green-600 text-2xl"></i>
+          </div>
+          <h3
+            class="font-heading text-xl font-bold text-neutral-900 dark:text-white mb-2"
+          >
+            Order Placed Successfully!
+          </h3>
+          <p class="text-neutral-600 dark:text-neutral-300 mb-6">
+            Thank you for your purchase. You will receive a confirmation email
+            shortly.
+          </p>
+          <div class="space-y-3">
+            <button id="view-order-btn" class="w-full btn-primary">
+              View Order Details
+            </button>
+            <a
+              href="../index.html"
+              class="block w-full btn-outline text-center"
+            >
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script src="../js/checkout.js"></script>
+  </body>
+</html>

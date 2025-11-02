@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase - Modern E-commerce Store</title>
+    <meta
+      name="description"
+      content="Discover the latest trends in fashion, electronics, and more at ShopEase. Quality products with fast shipping."
+    />
+
+    <!-- Tailwind CSS (will be generated) -->
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico" />
+  </head>
+  <body class="font-body">
+    <!-- Navigation Header -->
+    <header
+      class="sticky top-0 z-50 bg-white dark:bg-neutral-900 shadow-custom border-b border-neutral-200 dark:border-neutral-700"
+    >
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a href="#" class="flex items-center space-x-2">
+              <div
+                class="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-bag text-white text-sm"></i>
+              </div>
+              <span
+                class="font-heading font-bold text-xl text-neutral-900 dark:text-white"
+                >ShopEase</span
+              >
+            </a>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+              <a href="#" class="nav-link nav-link-active">Home</a>
+              <a href="#products" class="nav-link">Products</a>
+              <a href="./pages/categories.html" class="nav-link">Categories</a>
+              <a href="#" class="nav-link">About</a>
+              <a href="#" class="nav-link">Contact</a>
+            </div>
+          </div>
+
+          <!-- Right side icons -->
+          <div class="flex items-center space-x-4">
+            <!-- Search Icon -->
+            <button
+              class="p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-search text-lg"></i>
+            </button>
+
+            <!-- Theme Switcher -->
+            <button
+              id="theme-toggle"
+              class="p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-moon dark:hidden text-lg"></i>
+              <i class="fas fa-sun hidden dark:block text-lg"></i>
+            </button>
+
+            <!-- Cart Icon with Badge -->
+            <a
+              href="./pages/cart.html"
+              class="relative p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-shopping-cart text-lg"></i>
+              <span
+                id="cart-count"
+                class="absolute -top-1 -right-1 bg-accent-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium"
+                >3</span
+              >
+            </a>
+
+            <!-- Mobile menu button -->
+            <button
+              id="mobile-menu-button"
+              class="md:hidden p-2 text-neutral-700 dark:text-neutral-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
+            >
+              <i class="fas fa-bars text-lg" id="menu-icon"></i>
+              <i class="fas fa-times text-lg hidden" id="close-icon"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Navigation Overlay -->
+      <div
+        id="mobile-menu"
+        class="fixed inset-0 z-50 bg-white dark:bg-neutral-900 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden"
+      >
+        <div class="flex flex-col h-full">
+          <!-- Mobile menu header -->
+          <div
+            class="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-700"
+          >
+            <div class="flex items-center space-x-2">
+              <div
+                class="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-bag text-white text-sm"></i>
+              </div>
+              <span
+                class="font-heading font-bold text-xl text-neutral-900 dark:text-white"
+                >ShopEase</span
+              >
+            </div>
+            <button
+              id="mobile-menu-close"
+              class="p-2 text-neutral-700 dark:text-neutral-300"
+            >
+              <i class="fas fa-times text-lg"></i>
+            </button>
+          </div>
+
+          <!-- Mobile menu links -->
+          <div class="flex-1 px-4 py-6 space-y-6">
+            <a href="#" class="block text-lg font-medium text-primary-500"
+              >Home</a
+            >
+            <a
+              href="#products"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >Products</a
+            >
+            <a
+              href="./pages/categories.html"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >Categories</a
+            >
+            <a
+              href="#"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >About</a
+            >
+            <a
+              href="#"
+              class="block text-lg font-medium text-neutral-700 dark:text-neutral-300"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Mobile menu footer -->
+          <div class="p-4 border-t border-neutral-200 dark:border-neutral-700">
+            <div class="flex items-center justify-between">
+              <span class="text-neutral-700 dark:text-neutral-300">Theme</span>
+              <button
+                id="mobile-theme-toggle"
+                class="p-2 text-neutral-700 dark:text-neutral-300"
+              >
+                <i class="fas fa-moon dark:hidden"></i>
+                <i class="fas fa-sun hidden dark:block"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section
+        class="relative bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-neutral-900 dark:to-neutral-800 py-20 lg:py-32"
+      >
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl mx-auto text-center">
+            <h1
+              class="font-heading text-4xl md:text-6xl font-bold text-neutral-900 dark:text-white mb-6"
+            >
+              Discover Your
+              <span class="gradient-text">Perfect Style</span>
+            </h1>
+            <p
+              class="text-lg md:text-xl text-neutral-600 dark:text-neutral-300 mb-8 max-w-2xl mx-auto"
+            >
+              Explore our curated collection of premium products, from the
+              latest fashion trends to cutting-edge electronics. Quality
+              guaranteed, style included.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="#products" class="btn-primary text-lg px-8 py-3">
+                Shop Now
+                <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+              <a href="#" class="btn-outline text-lg px-8 py-3"> Learn More </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div
+          class="absolute top-10 left-10 w-20 h-20 bg-primary-200 dark:bg-primary-800 rounded-full opacity-50 animate-bounce-gentle"
+        ></div>
+        <div
+          class="absolute bottom-10 right-10 w-16 h-16 bg-secondary-200 dark:bg-secondary-800 rounded-full opacity-50 animate-bounce-gentle"
+          style="animation-delay: 1s"
+        ></div>
+      </section>
+
+      <!-- Featured Categories -->
+      <section class="py-16 bg-white dark:bg-neutral-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2
+              class="font-heading text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4"
+            >
+              Shop by Category
+            </h2>
+            <p class="text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto">
+              Find exactly what you're looking for in our carefully organized
+              categories
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Category 1: Electronics -->
+            <div class="group cursor-pointer">
+              <div
+                class="card p-6 text-center hover:scale-105 transition-transform duration-300"
+              >
+                <div
+                  class="w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary-500 transition-colors duration-300"
+                >
+                  <i
+                    class="fas fa-laptop text-2xl text-primary-500 group-hover:text-white transition-colors duration-300"
+                  ></i>
+                </div>
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Electronics
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm">
+                  Latest gadgets & tech
+                </p>
+              </div>
+            </div>
+
+            <!-- Category 2: Fashion -->
+            <div class="group cursor-pointer">
+              <div
+                class="card p-6 text-center hover:scale-105 transition-transform duration-300"
+              >
+                <div
+                  class="w-16 h-16 bg-secondary-100 dark:bg-secondary-900 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary-500 transition-colors duration-300"
+                >
+                  <i
+                    class="fas fa-tshirt text-2xl text-secondary-500 group-hover:text-white transition-colors duration-300"
+                  ></i>
+                </div>
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Fashion
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm">
+                  Trendy clothing & accessories
+                </p>
+              </div>
+            </div>
+
+            <!-- Category 3: Home & Garden -->
+            <div class="group cursor-pointer">
+              <div
+                class="card p-6 text-center hover:scale-105 transition-transform duration-300"
+              >
+                <div
+                  class="w-16 h-16 bg-accent-100 dark:bg-accent-900 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent-500 transition-colors duration-300"
+                >
+                  <i
+                    class="fas fa-home text-2xl text-accent-500 group-hover:text-white transition-colors duration-300"
+                  ></i>
+                </div>
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Home & Garden
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm">
+                  Beautiful home essentials
+                </p>
+              </div>
+            </div>
+
+            <!-- Category 4: Sports -->
+            <div class="group cursor-pointer">
+              <div
+                class="card p-6 text-center hover:scale-105 transition-transform duration-300"
+              >
+                <div
+                  class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500 transition-colors duration-300"
+                >
+                  <i
+                    class="fas fa-dumbbell text-2xl text-green-500 group-hover:text-white transition-colors duration-300"
+                  ></i>
+                </div>
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Sports
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm">
+                  Fitness & outdoor gear
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section id="products" class="py-16 bg-neutral-50 dark:bg-neutral-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="flex flex-col md:flex-row md:items-center md:justify-between mb-12"
+          >
+            <div>
+              <h2
+                class="font-heading text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4"
+              >
+                Featured Products
+              </h2>
+              <p class="text-neutral-600 dark:text-neutral-300">
+                Handpicked favorites from our collection
+              </p>
+            </div>
+            <a href="./pages/products.html" class="btn-outline mt-4 md:mt-0">
+              View All Products
+              <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+
+          <!-- Products Grid -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          >
+            <!-- Product 1 -->
+            <div class="product-card">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop"
+                  alt="Wireless Headphones"
+                  class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <!-- Overlay with action buttons -->
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Sale Badge -->
+                <div
+                  class="absolute top-3 left-3 bg-accent-500 text-white px-2 py-1 rounded-full text-xs font-medium"
+                >
+                  Sale
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Premium Wireless Headphones
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm mb-3">
+                  High-quality sound with noise cancellation
+                </p>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center space-x-2">
+                    <span
+                      class="font-bold text-lg text-neutral-900 dark:text-white"
+                      >$89.99</span
+                    >
+                    <span class="text-sm text-neutral-500 line-through"
+                      >$119.99</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="flex text-yellow-400 text-sm">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-xs text-neutral-500 ml-1">(124)</span>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop"
+                  alt="Running Shoes"
+                  class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium"
+                >
+                  New
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Professional Running Shoes
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm mb-3">
+                  Comfortable and durable for daily runs
+                </p>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center space-x-2">
+                    <span
+                      class="font-bold text-lg text-neutral-900 dark:text-white"
+                      >$129.99</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="flex text-yellow-400 text-sm">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i>
+                    </div>
+                    <span class="text-xs text-neutral-500 ml-1">(89)</span>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=400&fit=crop"
+                  alt="Smart Watch"
+                  class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Smart Fitness Watch
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm mb-3">
+                  Track your health and fitness goals
+                </p>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center space-x-2">
+                    <span
+                      class="font-bold text-lg text-neutral-900 dark:text-white"
+                      >$199.99</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="flex text-yellow-400 text-sm">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-xs text-neutral-500 ml-1">(256)</span>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+              <div class="relative overflow-hidden rounded-t-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop"
+                  alt="Vintage Watch"
+                  class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                <div class="product-card-overlay">
+                  <div class="flex space-x-2">
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-heart text-sm"></i>
+                    </button>
+                    <button
+                      class="p-2 bg-white rounded-full shadow-lg hover:bg-primary-500 hover:text-white transition-all duration-200"
+                    >
+                      <i class="fas fa-eye text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="absolute top-3 left-3 bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-medium"
+                >
+                  Limited
+                </div>
+              </div>
+
+              <div class="p-4">
+                <h3
+                  class="font-heading font-semibold text-lg text-neutral-900 dark:text-white mb-2"
+                >
+                  Classic Vintage Watch
+                </h3>
+                <p class="text-neutral-600 dark:text-neutral-300 text-sm mb-3">
+                  Timeless elegance for any occasion
+                </p>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center space-x-2">
+                    <span
+                      class="font-bold text-lg text-neutral-900 dark:text-white"
+                      >$299.99</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <div class="flex text-yellow-400 text-sm">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i>
+                    </div>
+                    <span class="text-xs text-neutral-500 ml-1">(42)</span>
+                  </div>
+                </div>
+                <button class="w-full btn-primary text-sm py-2">
+                  <i class="fas fa-shopping-cart mr-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Section -->
+      <section class="py-16 bg-gradient-to-r from-primary-500 to-secondary-500">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mx-auto text-center">
+            <h2
+              class="font-heading text-3xl md:text-4xl font-bold text-white mb-4"
+            >
+              Stay Updated
+            </h2>
+            <p class="text-white text-opacity-90 mb-8">
+              Subscribe to our newsletter and get 10% off your first order
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4">
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                class="flex-1 px-4 py-3 rounded-lg border-0 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50"
+              />
+              <button
+                type="submit"
+                class="bg-white text-primary-500 font-medium px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-200"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 dark:bg-neutral-950 text-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <div class="flex items-center space-x-2 mb-4">
+              <div
+                class="w-8 h-8 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-bag text-white text-sm"></i>
+              </div>
+              <span class="font-heading font-bold text-xl">ShopEase</span>
+            </div>
+            <p class="text-neutral-400 mb-4">
+              Your one-stop destination for quality products and exceptional
+              shopping experience.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                class="text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="font-heading font-semibold text-lg mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Shipping Info</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Returns</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div>
+            <h3 class="font-heading font-semibold text-lg mb-4">Categories</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Electronics</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Fashion</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Home & Garden</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Sports</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-neutral-400 hover:text-white transition-colors duration-200"
+                  >Books</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="font-heading font-semibold text-lg mb-4">
+              Contact Info
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-map-marker-alt text-primary-400"></i>
+                <span class="text-neutral-400"
+                  >123 Commerce St, City, State 12345</span
+                >
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-phone text-primary-400"></i>
+                <span class="text-neutral-400">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-envelope text-primary-400"></i>
+                <span class="text-neutral-400">info@shopease.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+          class="border-t border-neutral-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-neutral-400 text-sm">
+            © 2024 ShopEase. All rights reserved.
+          </p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a
+              href="#"
+              class="text-neutral-400 hover:text-white transition-colors duration-200 text-sm"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-neutral-400 hover:text-white transition-colors duration-200 text-sm"
+              >Terms of Service</a
+            >
+            <a
+              href="#"
+              class="text-neutral-400 hover:text-white transition-colors duration-200 text-sm"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="./js/main.js"></script>
+  </body>
+</html>
